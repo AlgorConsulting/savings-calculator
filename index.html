@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings Calculator | ALGOR Consulting Group</title>
+<meta name="description" content="Compare local payroll costs for data, BI and AI talent with ALGOR's all-inclusive offshore decision-intelligence teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8F0000;--red-d:#6a0000;--red-l:#fbeeee;--ink:#0b0b0c;--mut:#5d5f66;--line:#e7e7ea;--bg:#f6f6f7;--ok:#0f7b4b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+h1,h2,h3,.num{font-family:Outfit,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header img{height:30px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:6px;border:0;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--red-d)}
+.btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.hero{text-align:center;padding:64px 0 36px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+.hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.1;margin:14px 0 16px;font-weight:700}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--mut);max-width:720px;margin:0 auto;font-size:17px}
+.lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut);margin-bottom:10px}
+.countries{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:8px 0 22px}
+.cty{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;font:inherit}
+.cty b{display:block;font-size:14px}.cty small{color:var(--mut);font-size:12px}
+.cty.on{border-color:var(--red);background:var(--red-l)}.cty.on small{color:var(--red)}
+.mode{display:inline-flex;background:var(--bg);border-radius:8px;padding:4px;margin-bottom:22px}
+.mode button{border:0;background:transparent;padding:9px 18px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer;color:var(--mut)}
+.mode button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
+.card{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
+.card h3{font-size:20px;margin-bottom:18px}
+select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+select:focus{outline:2px solid var(--red);border-color:var(--red)}
+.pillar{background:var(--red-l);border-left:3px solid var(--red);border-radius:6px;padding:12px 14px;margin:14px 0 18px;font-size:14px}
+.pillar b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.levels button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:10px;font:inherit;cursor:pointer;font-weight:700}
+.levels button small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.levels button.on{border-color:var(--red);background:var(--red-l);color:var(--red)}
+.size{display:none;margin-bottom:18px}.size.show{display:block}
+.size input{width:100%;accent-color:var(--red)}
+.size .row{display:flex;justify-content:space-between;font-size:14px}
+.tierchip{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--ok);background:#e8f6ef;border-radius:20px;padding:3px 10px}
+.break div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.break div span:last-child{font-weight:600}
+.break .tot{border:0;font-size:16px;padding-top:12px}.break .tot span{font-weight:800!important}
+.chip{display:inline-block;margin-top:14px;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:20px;padding:5px 14px}
+.note{font-size:12px;color:var(--mut);margin-top:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat .k{font-size:13px;color:var(--mut)}
+.stat .num{font-size:28px;font-weight:700;margin:4px 0}
+.stat.algor{border-color:var(--red)}.stat.algor .num{color:var(--red)}
+.stat .s{font-size:12px;color:var(--mut)}
+.save{background:var(--ink);color:#fff;border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.save .num{font-size:36px;font-weight:800}
+.save .s{color:#c9c9cf;font-size:13px}
+.ring{width:84px;height:84px;flex:none}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.mini .stat .num{font-size:22px}
+.chart h4{font-size:14px;margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:22px;height:190px;border-bottom:1px solid var(--line);padding:0 10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:100%;border-radius:6px 6px 0 0;transition:height .45s ease}
+.bar em{font-style:normal;font-size:12px;font-weight:700;margin-bottom:4px}
+.blabels{display:flex;gap:22px;padding:8px 10px 0}.blabels span{flex:1;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.why{padding:56px 0}
+.why .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.why .card h3{font-size:17px;margin-bottom:6px}.why .card p{font-size:14px;color:var(--mut)}
+.cta{background:var(--red);color:#fff;border-radius:18px;padding:44px;text-align:center;margin-bottom:56px}
+.cta h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0}
+.cta p{opacity:.9;max-width:620px;margin:0 auto 22px}
+.cta .eyebrow{color:#ffd0d0}
+.cta .btn{background:#fff;color:var(--red)}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:#fff;margin-left:8px}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.countries{grid-template-columns:repeat(3,1fr)}.why .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.duo,.mini{grid-template-columns:1fr}.why .cols{grid-template-columns:1fr}.cta{padding:28px 20px}.cta .btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="https://algor-consulting.com/"><img src="https://algor-consulting.com/brand/wordmark.png" alt="ALGOR Consulting Group"></a>
+  <a class="btn" href="https://calendar.app.google/xiyrXcRKc4dQfyF88" target="_blank" rel="noopener">Book a Discovery Call</a>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div class="eyebrow">Savings Calculator</div>
+  <h1>See How Much You Save With<br><span>ALGOR Offshore Data &amp; AI Teams</span></h1>
+  <p>Compare the true local cost of hiring data, BI and AI talent with ALGOR's all-inclusive offshore pricing across the UK, USA, UAE, Singapore, Australia and Canada.</p>
+</section>
+
+<div class="lbl">Select your country</div>
+<div class="countries" id="countries"></div>
+
+<div class="mode" id="mode">
+  <button data-m="single" class="on">Single Specialist</button>
+  <button data-m="team">Dedicated Analytics Team</button>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3 id="cfgTitle">Configure Your Specialist</h3>
+    <div class="lbl">Role</div>
+    <select id="role"></select>
+    <div class="pillar" id="pillar"></div>
+    <div class="lbl">Experience level</div>
+    <div class="levels" id="levels">
+      <button data-l="junior">Junior<small>1–2 yrs</small></button>
+      <button data-l="mid" class="on">Mid<small>3–5 yrs</small></button>
+      <button data-l="senior">Senior<small>6+ yrs</small></button>
+    </div>
+    <div class="size" id="size">
+      <div class="lbl">Team size</div>
+      <input type="range" id="sizeIn" min="2" max="30" value="5">
+      <div class="row"><span><b id="sizeV">5</b> specialists</span><span id="tierTxt"></span></div>
+    </div>
+    <div class="break" id="break"></div>
+    <span class="chip" id="chip"></span>
+    <p class="note" id="foot"></p>
+  </div>
+
+  <div>
+    <div class="duo">
+      <div class="stat"><div class="k" id="locK"></div><div class="num" id="locV"></div><div class="s">incl. all employer costs</div></div>
+      <div class="stat algor"><div class="k">ALGOR Offshore Cost (Annual)</div><div class="num" id="algV"></div><div class="s" id="algS">all-inclusive annual rate</div></div>
+    </div>
+    <div class="save">
+      <div><div class="s">Your Annual Savings</div><div class="num" id="savV"></div><div class="s" id="savS"></div></div>
+      <svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="#333" stroke-width="9"/><circle id="ringArc" cx="42" cy="42" r="34" fill="none" stroke="#ff4d4d" stroke-width="9" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="0 214"/><text id="ringT" x="42" y="48" text-anchor="middle" fill="#fff" font-family="Outfit" font-weight="700" font-size="18"></text></svg>
+    </div>
+    <div class="mini">
+      <div class="stat"><div class="k">3-Year Savings</div><div class="num" id="y3"></div></div>
+      <div class="stat"><div class="k">Monthly Saving</div><div class="num" id="mo"></div></div>
+    </div>
+    <div class="card chart">
+      <h4>Annual Cost Comparison</h4>
+      <div class="bars">
+        <div class="bar"><em id="b1t"></em><i id="b1" style="background:#2b2b30"></i></div>
+        <div class="bar"><em id="b2t"></em><i id="b2" style="background:var(--red)"></i></div>
+        <div class="bar"><em id="b3t"></em><i id="b3" style="background:var(--ok)"></i></div>
+      </div>
+      <div class="blabels"><span id="l1"></span><span>ALGOR Offshore</span><span>Annual Saving</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="why">
+  <div class="eyebrow">Why ALGOR</div>
+  <h2 style="font-size:32px;margin-top:8px">More than headcount. Decision intelligence, delivered.</h2>
+  <div class="cols">
+    <div class="card"><h3>AI embedded in every role</h3><p>Every specialist works with GenAI tooling to speed up analysis, cleaning and reporting.</p></div>
+    <div class="card"><h3>Technology independent</h3><p>Tableau, Power BI, Databricks, Snowflake, Azure, AWS or custom web apps: we work in your stack.</p></div>
+    <div class="card"><h3>Business-first consulting</h3><p>Team leads translate KPIs into dashboards your leadership actually uses.</p></div>
+    <div class="card"><h3>Knowledge transfer</h3><p>Documented pipelines and handovers, so nothing is locked inside one person.</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="eyebrow">Start saving</div>
+  <h2>Build Your Offshore Analytics Team</h2>
+  <p>Get a tailored quote with role-by-role pricing and an onboarding timeline for your AI-powered data and BI team.</p>
+  <a class="btn" href="https://calendar.app.google/xiyrXcRKc4dQfyF88" target="_blank" rel="noopener">Book a Discovery Call</a><a class="btn ghost" href="https://algor-consulting.com/contact">Contact Us</a>
+</section>
+</main>
+<footer>© 2026 ALGOR Consulting Group · <a href="https://algor-consulting.com/">algor-consulting.com</a> · Same tools. Same data. Smarter decisions.</footer>
+
+<script>
+// Base currency GBP. salaryMult scales UK market salaries to each market; fx converts GBP to local currency (indicative).
+const COUNTRIES=[
+ {k:'uk',n:'United Kingdom',s:'UK',c:'GBP',sym:'£',fx:1,m:1,contrib:[['Employer NI (15% above £5,000)','Employer NI',15,5000],['Pension & Benefits (~5%)','Pension & Benefits',5,0]]},
+ {k:'us',n:'United States',s:'US',c:'USD',sym:'$',fx:1.27,m:1.35,contrib:[['FICA / Payroll Tax (7.65%)','FICA',7.65,0],['Healthcare & Benefits (~18%)','Healthcare & Benefits',18,0],['401(k) Match (~4%)','401(k) Match',4,0]]},
+ {k:'uae',n:'United Arab Emirates',s:'UAE',c:'AED',sym:'AED ',fx:4.66,m:1.1,contrib:[['End-of-Service Gratuity (~5.8%)','Gratuity',5.83,0],['Health Insurance & Visa (~6%)','Health Insurance & Visa',6,0]]},
+ {k:'sg',n:'Singapore',s:'Singapore',c:'SGD',sym:'S$',fx:1.70,m:1.2,contrib:[['Employer CPF (~17%)','Employer CPF',17,0],['Skills Development Levy (0.25%)','SDL',0.25,0],['Medical & Benefits (~5%)','Medical & Benefits',5,0]]},
+ {k:'au',n:'Australia',s:'Australia',c:'AUD',sym:'A$',fx:1.94,m:1.2,contrib:[['Superannuation (11.5%)','Superannuation',11.5,0],['Payroll Tax (~5%)','Payroll Tax',5,0],['WorkCover & Benefits (~3%)','WorkCover',3,0]]},
+ {k:'ca',n:'Canada',s:'Canada',c:'CAD',sym:'C$',fx:1.72,m:1.15,contrib:[['CPP (5.95%)','CPP',5.95,0],['EI (2.32%)','EI',2.32,0],['Health & Benefits (~10%)','Health & Benefits',10,0]]}
+];
+const P={
+ ai:['AI-Powered Analytics','Generative AI and machine learning that surface trends and answer business questions instantly.'],
+ clean:['Data Cleaning & Engineering','Pipelines that turn inconsistent, scattered data into one structured, reliable source of truth.'],
+ dash:['Executive Dashboards','Interactive Tableau, Power BI and custom web dashboards built for leadership decisions.'],
+ rep:['Automated Reporting','Scheduled dashboards, KPI automation and real-time alerts that replace manual reporting.'],
+ grow:['Growth Analytics','Revenue, cost and operational analysis that finds where the next margin point comes from.'],
+ lead:['Decision Intelligence Leadership','Architecture and delivery leadership that keeps your analytics programme on track.']
+};
+// [name, pillar, UK salary j/m/s, market offshore rate j/m/s (GBP/yr)]. ALGOR prices sit 15–20% below the market offshore rate.
+const ROLES=[
+ ['Data Analyst','grow',[32000,45000,60000],[14400,19200,25200]],
+ ['BI / Analytics Developer (Power BI / Tableau)','dash',[34000,46000,60000],[15000,19800,25800]],
+ ['Tableau Developer','dash',[35000,47000,62000],[15300,20200,26400]],
+ ['Power BI Developer','dash',[34000,46000,60000],[15000,19800,25800]],
+ ['Dashboard / Data Visualisation Designer','dash',[34000,46000,62000],[15600,20400,27000]],
+ ['Business Analyst','grow',[34000,46000,60000],[15000,19800,25800]],
+ ['Financial Analyst / FP&A','grow',[36000,50000,68000],[16200,21600,28800]],
+ ['Reporting Automation Analyst (MIS)','rep',[28000,37000,48000],[12600,16500,21000]],
+ ['Data Quality & Cleansing Specialist','clean',[28000,36000,46000],[12600,16200,20400]],
+ ['Data Engineer','clean',[42000,58000,78000],[18000,24000,31200]],
+ ['Analytics Engineer (SQL / dbt)','clean',[40000,55000,72000],[17400,22800,30000]],
+ ['ETL / Integration Developer','clean',[38000,52000,68000],[16800,22200,28800]],
+ ['Cloud Data Platform Engineer (Azure / AWS / Databricks / Snowflake)','clean',[44000,60000,80000],[19200,25200,33600]],
+ ['Database Administrator (SQL)','clean',[36000,48000,64000],[15600,20400,27000]],
+ ['Data Scientist','ai',[45000,62000,85000],[19800,26400,36000]],
+ ['Machine Learning Engineer','ai',[48000,68000,92000],[21000,28800,38400]],
+ ['AI / LLM Engineer','ai',[52000,74000,100000],[22800,31200,42000]],
+ ['GenAI Analytics / Prompt Engineer','ai',[38000,52000,68000],[16800,22800,30000]],
+ ['Agentic Automation Engineer','rep',[46000,64000,85000],[20400,27600,36000]],
+ ['RPA Developer (UiPath / Power Automate)','rep',[38000,52000,68000],[16800,22200,28800]],
+ ['Data Architect','lead',[55000,72000,95000],[24000,31200,40800]],
+ ['Analytics Project / Delivery Manager','lead',[45000,60000,80000],[19800,25800,34200]]
+];
+const ALGOR_FACTOR=[0.83,0.82,0.81]; // 17%, 18%, 19% below market by level
+const TIERS=[[20,12],[10,8],[5,5]];
+const LV=['junior','mid','senior'];
+let st={c:'uk',mode:'single',role:0,lv:1,size:5};
+const $=id=>document.getElementById(id);
+const r100=v=>Math.round(v/100)*100;
+
+$('countries').innerHTML=COUNTRIES.map(c=>`<button class="cty${c.k===st.c?' on':''}" data-c="${c.k}"><b>${c.n}</b><small>${c.c}</small></button>`).join('');
+$('role').innerHTML=ROLES.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');
+
+function fmt(v,c){return c.sym+Math.round(v).toLocaleString('en-GB')}
+function kfmt(v,c){return c.sym+(v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1000)+'K')}
+
+function calc(){
+  const c=COUNTRIES.find(x=>x.k===st.c), r=ROLES[st.role], li=st.lv;
+  const n=st.mode==='team'?st.size:1;
+  const base=r[2][li]*c.m*c.fx;
+  const parts=c.contrib.map(([lab,pl,rate,th])=>[lab,pl,Math.max(0,base-th*c.fx)*rate/100]);
+  const local1=base+parts.reduce((a,p)=>a+p[2],0);
+  const algor1=r100(r[3][li]*ALGOR_FACTOR[li]*c.fx);
+  let disc=0; if(st.mode==='team'){for(const[t,p]of TIERS){if(n>=t){disc=p;break}}}
+  const local=local1*n, algor=algor1*n*(1-disc/100), sav=local-algor, pct=Math.round(sav/local*100);
+
+  $('cfgTitle').textContent=st.mode==='team'?'Configure Your Team':'Configure Your Specialist';
+  $('pillar').innerHTML=`<b>${P[r[1]][0]}</b>${P[r[1]][1]}`;
+  $('size').classList.toggle('show',st.mode==='team');
+  $('sizeV').textContent=n;
+  $('tierTxt').innerHTML=disc?`<span class="tierchip">${disc}% team rate applied</span>`:'<span style="color:var(--mut);font-size:12px">5+ unlocks team rates</span>';
+  $('break').innerHTML=`<div><span>Base Salary (${c.s})${n>1?' × '+n:''}</span><span>${fmt(base*n,c)}/yr</span></div>`+
+    parts.map(p=>`<div><span>+ ${p[0]}</span><span>${fmt(p[2]*n,c)}</span></div>`).join('')+
+    `<div class="tot"><span>Total Cost</span><span>${fmt(local,c)}/yr</span></div>`;
+  $('chip').textContent=`Save ~${pct}%`;
+  $('foot').textContent=`Figures represent typical ${c.n} employment costs for this role. Includes base salary plus statutory employer contributions (${c.contrib.map(x=>x[1]).join(', ')}). Excludes bonuses, recruitment fees, office and equipment overheads. FX rates are indicative. ALGOR rates are all-inclusive: talent, tooling setup, QA and delivery management.`;
+  $('locK').textContent=`${c.s} Total Cost (Annual)`;
+  $('locV').textContent=fmt(local,c);
+  $('algV').textContent=fmt(algor,c);
+  $('algS').textContent=disc?`all-inclusive · ${disc}% team rate applied`:'all-inclusive annual rate';
+  $('savV').textContent=fmt(sav,c);
+  $('savS').textContent=`per year · ${pct}% reduction`;
+  $('ringArc').setAttribute('stroke-dasharray',`${2.136*pct} 214`);
+  $('ringT').textContent=pct+'%';
+  $('y3').textContent=fmt(sav*3,c);
+  $('mo').textContent=fmt(sav/12,c);
+  const mx=local;
+  [[1,local],[2,algor],[3,sav]].forEach(([i,v])=>{$('b'+i).style.height=(v/mx*85)+'%';$('b'+i+'t').textContent=kfmt(v,c)});
+  $('l1').textContent=`${c.s} Cost`;
+}
+$('countries').onclick=e=>{const b=e.target.closest('.cty');if(!b)return;st.c=b.dataset.c;document.querySelectorAll('.cty').forEach(x=>x.classList.toggle('on',x===b));calc()};
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b));calc()};
+$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.lv=LV.indexOf(b.dataset.l);document.querySelectorAll('#levels button').forEach(x=>x.classList.toggle('on',x===b));calc()};
+$('role').onchange=e=>{st.role=+e.target.value;calc()};
+$('sizeIn').oninput=e=>{st.size=+e.target.value;calc()};
+calc();
+</script>
+</body>
+</html>
